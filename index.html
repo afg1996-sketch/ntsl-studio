@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NTSL Studio — Descreva sua estratégia em português e a IA gera o código NTSL para Profit Chart (Nelogica) em segundos. Templates prontos, syntax highlight, exportação PSF." />
+  <meta name="keywords" content="NTSL, Profit Chart, Nelogica, robô de trading, indicador, NTSL Studio, IA, código automático, algoritmo" />
+  <title>NTSL Studio — Do português ao Profit em segundos</title>
+
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0f1117;
+      --bg2:       #13151f;
+      --card:      #1a1d27;
+      --card2:     #1e2130;
+      --border:    #2a2d3e;
+      --accent:    #6366f1;
+      --accent2:   #818cf8;
+      --green:     #10b981;
+      --green2:    #34d399;
+      --red:       #ef4444;
+      --yellow:    #f59e0b;
+      --text:      #e2e8f0;
+      --muted:     #94a3b8;
+      --faint:     #475569;
+      --radius:    12px;
+      --radius-lg: 20px;
+      --font:      'Segoe UI', system-ui, -apple-system, sans-serif;
+      --mono:      'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--accent2); text-decoration: none; transition: color .2s; }
+    a:hover { color: #fff; }
+
+    img { max-width: 100%; }
+
+    /* ============================================================
+       UTILITY CLASSES
+    ============================================================ */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .section    { padding: 96px 0; }
+    .section-sm { padding: 64px 0; }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(99,102,241,.12);
+      border: 1px solid rgba(99,102,241,.3);
+      color: var(--accent2);
+      font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 999px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-weight: 800; line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 560px;
+    }
+
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-header .section-sub { margin: 0 auto; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: var(--radius);
+      font-weight: 700; font-size: .95rem; cursor: pointer;
+      transition: all .2s; border: none; white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 4px 20px rgba(99,102,241,.35);
+    }
+    .btn-primary:hover { background: var(--accent2); box-shadow: 0 6px 28px rgba(99,102,241,.5); transform: translateY(-1px); color:#fff; }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); }
+    .btn-green {
+      background: var(--green); color: #fff;
+      box-shadow: 0 4px 20px rgba(16,185,129,.3);
+    }
+    .btn-green:hover { background: var(--green2); transform: translateY(-1px); color:#fff; }
+
+    .badge {
+      display: inline-block; padding: 2px 9px; border-radius: 999px;
+      font-size: .7rem; font-weight: 700; letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .badge-win   { background: rgba(99,102,241,.2); color: var(--accent2); }
+    .badge-wdo   { background: rgba(16,185,129,.18); color: var(--green2); }
+    .badge-bvsp  { background: rgba(245,158,11,.18); color: var(--yellow); }
+    .badge-multi { background: rgba(148,163,184,.15); color: var(--muted); }
+
+    .check { color: var(--green); }
+    .cross { color: var(--red); }
+    .partial { color: var(--yellow); }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15,17,23,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0;
+    }
+
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.15rem; color: #fff;
+    }
+    .nav-logo-icon {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; font-weight: 900; color: #fff;
+      letter-spacing: -.5px;
+    }
+    .nav-logo span { color: var(--accent2); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 8px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted); font-size: .9rem; font-weight: 500;
+      padding: 6px 12px; border-radius: 8px;
+      transition: all .2s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--card); }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+    .nav-toggle {
+      display: none;
+      background: none; border: none;
+      color: var(--text); font-size: 1.4rem; cursor: pointer;
+      padding: 4px;
+    }
+
+    /* Mobile nav */
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions { display: none; }
+      .nav-toggle { display: block; }
+      .nav-open .nav-links, .nav-open .nav-actions {
+        display: flex; flex-direction: column;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 24px;
+        gap: 4px;
+      }
+      .nav-open .nav-links a { display: block; padding: 10px 12px; }
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      padding: 80px 0 96px;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99,102,241,.18) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 80% 60%, rgba(16,185,129,.08) 0%, transparent 60%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle grid lines in background */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: .18;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow { margin-bottom: 24px; }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 900; line-height: 1.1;
+      letter-spacing: -.02em;
+      margin-bottom: 20px;
+    }
+    .hero-title .highlight {
+      background: linear-gradient(135deg, var(--accent2), var(--green2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem; color: var(--muted);
+      max-width: 560px; margin: 0 auto 40px;
+    }
+
+    .hero-demo-box {
+      max-width: 640px; margin: 0 auto 40px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 6px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+
+    .hero-demo-inner {
+      display: flex; gap: 0;
+      border-radius: calc(var(--radius-lg) - 6px);
+      overflow: hidden;
+    }
+
+    .hero-input {
+      flex: 1;
+      background: var(--bg2);
+      border: none; outline: none;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: .95rem;
+      padding: 16px 20px;
+      resize: none;
+      min-height: 56px;
+      line-height: 1.5;
+    }
+    .hero-input::placeholder { color: var(--faint); }
+
+    .hero-demo-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none; cursor: pointer;
+      font-weight: 700; font-size: .9rem;
+      padding: 0 24px;
+      display: flex; align-items: center; gap: 8px;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+    .hero-demo-btn:hover { background: var(--accent2); }
+    .hero-demo-btn .arrow { font-size: 1.1rem; }
+
+    .hero-badges {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-bottom: 48px;
+    }
+    .hero-badge {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px;
+      font-size: .82rem; font-weight: 600; color: var(--muted);
+    }
+    .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+    .hero-cta { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    .hero-social-proof {
+      margin-top: 56px;
+      display: flex; align-items: center; justify-content: center; gap: 32px;
+      flex-wrap: wrap; color: var(--muted); font-size: .85rem;
+    }
+    .hero-stat strong { color: var(--text); font-size: 1.3rem; display: block; }
+
+    /* ============================================================
+       HOW IT WORKS
+    ============================================================ */
+    .steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+    }
+    @media (max-width: 768px) { .steps { grid-template-columns: 1fr; } }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      position: relative;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .step-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,.3); }
+
+    .step-num {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.15rem; color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .step-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .step-desc  { color: var(--muted); font-size: .92rem; }
+
+    .step-connector {
+      display: none;
+    }
+
+    /* ============================================================
+       DEMO SPLIT SCREEN
+    ============================================================ */
+    .demo-section {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .demo-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,.5);
+    }
+    @media (max-width: 900px) { .demo-grid { grid-template-columns: 1fr; } }
+
+    /* Input side */
+    .demo-panel {
+      padding: 32px;
+    }
+    .demo-panel-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 20px;
+      font-size: .8rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--muted);
+    }
+    .demo-panel-header .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .dot-red    { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green  { background: #10b981; }
+
+    .demo-panel-dots { display: flex; gap: 6px; margin-right: 8px; }
+
+    .demo-input-area {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      font-family: var(--font);
+      font-size: .92rem; color: var(--text);
+      line-height: 1.7;
+      min-height: 180px;
+    }
+
+    .demo-params {
+      margin-top: 16px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .demo-param {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 14px;
+    }
+    .demo-param label { display: block; font-size: .72rem; color: var(--faint); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+    .demo-param span { font-size: .92rem; font-weight: 600; color: var(--text); }
+
+    .demo-generate-btn {
+      margin-top: 20px; width: 100%;
+      background: linear-gradient(135deg, var(--accent), #4338ca);
+      color: #fff; border: none; cursor: pointer;
+      font-weight: 700; font-size: .95rem;
+      padding: 14px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: opacity .2s, transform .2s;
+    }
+    .demo-generate-btn:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* Code side */
+    .demo-code-panel {
+      background: #0d1117;
+      border-left: 1px solid var(--border);
+      padding: 0;
+      overflow: hidden;
+    }
+    .demo-code-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+    }
+    .demo-code-header .file-name {
+      font-family: var(--mono); font-size: .82rem; color: #8b949e;
+    }
+    .demo-code-header .copy-btn {
+      font-size: .75rem; color: #58a6ff; cursor: pointer;
+      background: rgba(88,166,255,.1); border: 1px solid rgba(88,166,255,.2);
+      padding: 3px 10px; border-radius: 6px;
+      transition: background .2s;
+    }
+    .demo-code-header .copy-btn:hover { background: rgba(88,166,255,.2); }
+
+    pre.code-block {
+      padding: 24px 24px;
+      font-family: var(--mono);
+      font-size: .82rem; line-height: 1.8;
+      overflow-x: auto;
+      color: #c9d1d9;
+      margin: 0;
+    }
+
+    /* Syntax highlight tokens */
+    .t-kw   { color: #ff7b72; }   /* keyword: var, begin, end, if, then */
+    .t-type { color: #79c0ff; }   /* types: Integer, Float, Boolean */
+    .t-fn   { color: #d2a8ff; }   /* functions: Media, RSI, Close */
+    .t-str  { color: #a5d6ff; }   /* strings */
+    .t-num  { color: #f8c555; }   /* numbers */
+    .t-cmt  { color: #8b949e; font-style: italic; } /* comments */
+    .t-op   { color: #ff7b72; }   /* operators */
+    .t-var  { color: #e6edf3; }   /* variables */
+    .t-sysvar { color: #7ee787; } /* system vars: Buy, Sell, Close */
+
+    /* ============================================================
+       TEMPLATES
+    ============================================================ */
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .template-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+      cursor: pointer;
+    }
+    .template-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 48px rgba(0,0,0,.25), 0 0 0 1px rgba(99,102,241,.2);
+    }
+
+    .template-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .template-name { font-weight: 700; font-size: 1rem; }
+    .template-desc { font-size: .87rem; color: var(--muted); line-height: 1.5; flex: 1; }
+
+    .template-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+
+    .template-btn {
+      font-size: .82rem; font-weight: 600; color: var(--accent2);
+      background: rgba(99,102,241,.1); border: 1px solid rgba(99,102,241,.2);
+      padding: 5px 14px; border-radius: 999px; cursor: pointer;
+      transition: all .2s;
+    }
+    .template-btn:hover { background: rgba(99,102,241,.2); color: #fff; }
+
+    /* ============================================================
+       COMPARISON TABLE
+    ============================================================ */
+    .compare-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+    }
+
+    table.compare {
+      width: 100%; border-collapse: collapse;
+      font-size: .9rem;
+    }
+
+    table.compare th, table.compare td {
+      padding: 14px 18px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    table.compare th:first-child,
+    table.compare td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    table.compare thead tr {
+      background: #12141e;
+    }
+
+    table.compare thead th {
+      font-size: .8rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .05em;
+      color: var(--muted);
+    }
+
+    table.compare thead th.col-highlight {
+      background: rgba(99,102,241,.12);
+      color: var(--accent2);
+      border-left: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+    }
+
+    table.compare tbody tr:last-child td { border-bottom: none; }
+    table.compare tbody tr:hover td { background: rgba(255,255,255,.02); }
+
+    table.compare td.col-highlight {
+      background: rgba(99,102,241,.05);
+      border-left: 2px solid rgba(99,102,241,.2);
+      border-right: 2px solid rgba(99,102,241,.2);
+    }
+
+    .icon-check { font-size: 1rem; }
+    .price-cell { font-weight: 700; }
+
+    /* ============================================================
+       PRICING
+    ============================================================ */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) {
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    }
+
+    .pricing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      display: flex; flex-direction: column; gap: 20px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .pricing-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+
+    .pricing-card.popular {
+      background: linear-gradient(160deg, #1e2040, #1a1d35);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 1px rgba(99,102,241,.1), 0 16px 48px rgba(99,102,241,.15);
+      position: relative;
+    }
+
+    .popular-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #fff; font-size: .72rem; font-weight: 800;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 5px 16px; border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pricing-plan { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .pricing-name { font-size: 1.4rem; font-weight: 800; }
+
+    .pricing-price {
+      line-height: 1;
+    }
+    .pricing-price .amount { font-size: 2.8rem; font-weight: 900; color: #fff; }
+    .pricing-price .period { color: var(--muted); font-size: .9rem; }
+    .pricing-price .free-label { font-size: 2.2rem; font-weight: 900; color: var(--green2); }
+
+    .pricing-desc { font-size: .88rem; color: var(--muted); }
+
+    .pricing-features {
+      list-style: none; display: flex; flex-direction: column; gap: 10px;
+      flex: 1;
+    }
+    .pricing-features li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: .9rem;
+    }
+    .pricing-features li .icon { flex-shrink: 0; margin-top: 2px; }
+    .pricing-features li.disabled { color: var(--faint); }
+    .pricing-features li.disabled .icon { opacity: .4; }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    @media (max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .testimonial-stars { color: var(--yellow); letter-spacing: 2px; font-size: .9rem; }
+
+    .testimonial-text {
+      font-size: .92rem; color: var(--text); line-height: 1.7;
+      flex: 1;
+    }
+    .testimonial-text::before { content: '\201C'; color: var(--accent2); font-size: 1.2rem; }
+
+    .testimonial-author {
+      display: flex; align-items: center; gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: .85rem; color: #fff;
+      flex-shrink: 0;
+    }
+
+    .author-name { font-weight: 700; font-size: .9rem; }
+    .author-role { font-size: .78rem; color: var(--muted); }
+
+    /* ============================================================
+       FAQ
+    ============================================================ */
+    .faq-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%; text-align: left;
+      background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 20px 24px;
+      font-family: var(--font); font-size: .97rem; font-weight: 600; color: var(--text);
+      transition: color .2s;
+    }
+    .faq-q:hover { color: var(--accent2); }
+
+    .faq-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--card2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; color: var(--accent2);
+      transition: transform .3s, background .2s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height .35s ease, padding .25s;
+      font-size: .9rem; color: var(--muted); line-height: 1.7;
+    }
+    .faq-item.open .faq-a { max-height: 400px; }
+
+    .faq-a-inner { padding: 0 24px 20px; }
+
+    /* ============================================================
+       CTA FINAL
+    ============================================================ */
+    .cta-section {
+      text-align: center;
+      background:
+        radial-gradient(ellipse 70% 80% at 50% 50%, rgba(99,102,241,.12) 0%, transparent 70%);
+    }
+    .cta-section .section-title { font-size: clamp(1.8rem, 4vw, 3rem); }
+    .cta-section .section-sub { margin: 0 auto 40px; }
+    .cta-trust {
+      display: flex; align-items: center; justify-content: center; gap: 24px;
+      flex-wrap: wrap; margin-top: 28px;
+      font-size: .83rem; color: var(--muted);
+    }
+    .cta-trust span { display: flex; align-items: center; gap: 6px; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 48px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 540px)  { .footer-grid { grid-template-columns: 1fr; } }
+
+    .footer-brand p { font-size: .88rem; color: var(--muted); margin-top: 12px; max-width: 260px; line-height: 1.6; }
+
+    .footer-col h4 { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul li a { font-size: .88rem; color: var(--muted); }
+    .footer-col ul li a:hover { color: var(--text); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-copy { font-size: .82rem; color: var(--faint); }
+    .footer-disclaimer { font-size: .78rem; color: var(--faint); max-width: 480px; line-height: 1.5; }
+
+    /* ============================================================
+       MISC RESPONSIVE ADJUSTMENTS
+    ============================================================ */
+    @media (max-width: 640px) {
+      .section { padding: 64px 0; }
+      .hero { padding: 56px 0 72px; }
+      .hero-demo-inner { flex-direction: column; }
+      .hero-demo-btn { padding: 14px; border-radius: 0; }
+      .hero-cta { flex-direction: column; }
+      .demo-params { grid-template-columns: 1fr; }
+      .pricing-card.popular { margin-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo" aria-label="NTSL Studio Home">
+          <div class="nav-logo-icon">N</div>
+          NTSL<span>&nbsp;Studio</span>
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#faq">Docs</a></li>
+          <li><a href="#faq">Blog</a></li>
+        </ul>
+
+        <div class="nav-actions" id="nav-actions">
+          <a href="#" class="btn btn-outline" style="padding: 9px 18px; font-size:.875rem;">Entrar</a>
+          <a href="#planos" class="btn btn-primary" style="padding: 9px 18px; font-size:.875rem;">Começar Grátis</a>
+        </div>
+
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="container">
+
+      <div class="hero-eyebrow">
+        <span class="tag">&#9889; Powered by IA — Zero código manual</span>
+      </div>
+
+      <h1 class="hero-title">
+        Do português ao Profit<br>
+        <span class="highlight">em segundos</span>
+      </h1>
+
+      <p class="hero-sub">
+        Descreva sua estratégia de trading em linguagem natural. A IA gera o código NTSL pronto
+        para importar no Profit Chart. Sem conhecer programação.
+      </p>
+
+      <!-- Mock demo input -->
+      <div class="hero-demo-box">
+        <div class="hero-demo-inner">
+          <textarea class="hero-input" rows="2" placeholder="Ex.: Comprar quando EMA9 cruzar acima da EMA21 com RSI abaixo de 40 no WIN1!, stop 250 pts, alvo 500 pts..."></textarea>
+          <button class="hero-demo-btn">
+            <span>Gerar Código</span>
+            <span class="arrow">&#8594;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-badges">
+        <div class="hero-badge"><span class="dot"></span> Profit Chart</div>
+        <div class="hero-badge"><span class="dot"></span> Black Arrow</div>
+        <div class="hero-badge"><span class="dot"></span> Vector Pro</div>
+        <div class="hero-badge"><span class="dot"></span> Exporta PSF</div>
+        <div class="hero-badge"><span class="dot"></span> Syntax Highlight</div>
+      </div>
+
+      <div class="hero-cta">
+        <a href="#planos" class="btn btn-primary">
+          &#9889; Começar Grátis — 10 gerações/mês
+        </a>
+        <a href="#demo" class="btn btn-outline">Ver demo ao vivo</a>
+      </div>
+
+      <div class="hero-social-proof">
+        <div class="hero-stat"><strong>2.400+</strong> traders ativos</div>
+        <div class="hero-stat"><strong>18.000+</strong> robôs gerados</div>
+        <div class="hero-stat"><strong>4.8/5 &#9733;</strong> avaliação média</div>
+        <div class="hero-stat"><strong>&lt; 8s</strong> tempo médio de geração</div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       HOW IT WORKS
+  ============================================================ -->
+  <section class="section" id="recursos">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="tag" style="margin-bottom:16px;">Como funciona</div>
+        <h2 class="section-title">Três passos. Primeiro robô em 2 minutos.</h2>
+        <p class="section-sub">
+          Sem aprender NTSL. Sem contratar programador. Sem esperar dias.
+          Você descreve, a IA codifica, você importa.
+        </p>
+      </div>
+
+      <div class="steps">
+
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-title">Descreva em português</div>
+          <p class="step-desc">
+            Escreva sua estratégia como explicaria para um amigo: indicadores, condições de entrada,
+            stop loss, alvo, horário, ativo. Quanto mais detalhes, melhor o código.
+          </p>
+          <div style="margin-top:16px; padding:12px; background:var(--bg); border-radius:8px; font-size:.83rem; color:var(--muted); border:1px solid var(--border); font-style:italic;">
+            "Comprar WIN1! quando MACD cruzar para cima com histograma positivo, entre 9h e 17h, stop 300 pts, alvo 600 pts"
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-title">IA gera o NTSL</div>
+          <p class="step-desc">
+            Nosso modelo especializado em NTSL — treinado em milhares de scripts Nelogica —
+            gera código limpo, comentado e testável. Com syntax highlight na hora.
+          </p>
+          <div style="margin-top:16px; padding:12px; background:#0d1117; border-radius:8px; font-size:.8rem; font-family:var(--mono); border:1px solid #30363d; color:#c9d1d9;">
+            <span class="t-kw">var</span> ema9 := <span class="t-fn">Media</span>(<span class="t-num">9</span>, <span class="t-sysvar">Close</span>);<br>
+            <span class="t-kw">var</span> ema21 := <span class="t-fn">Media</span>(<span class="t-num">21</span>, <span class="t-sysvar">Close</span>);<br>
+            <span class="t-kw">if</span> ema9 <span class="t-op">&gt;</span> ema21 <span class="t-kw">then</span><br>
+            &nbsp;&nbsp;<span class="t-sysvar">Buy</span>(<span class="t-num">1</span>);
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-title">Importe no Profit Chart</div>
+          <p class="step-desc">
+            Copie o código ou exporte como arquivo <code style="color:var(--accent2); font-size:.82rem; background:rgba(99,102,241,.1); padding:2px 6px; border-radius:4px;">.PSF</code>
+            e importe direto no Editor de Estratégias do Profit Chart. Pronto para backtest e execução ao vivo.
+          </p>
+          <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:.8rem; padding:5px 12px; background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.2); border-radius:6px; color:var(--green2);">&#10003; Profit Chart D</span>
+            <span style="font-size:.8rem; padding:5px 12px; background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.2); border-radius:6px; color:var(--green2);">&#10003; Profit Free</span>
+            <span style="font-size:.8rem; padding:5px 12px; background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.2); border-radius:6px; color:var(--green2);">&#10003; Black Arrow</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       DEMO VISUAL (SPLIT SCREEN)
+  ============================================================ -->
+  <section class="section demo-section" id="demo">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="tag" style="margin-bottom:16px;">Demo interativa</div>
+        <h2 class="section-title">Veja o código sendo gerado</h2>
+        <p class="section-sub">
+          Exemplo real de uma estratégia de cruzamento de EMAs com filtro de RSI
+          no mini índice (WIN1!).
+        </p>
+      </div>
+
+      <div class="demo-grid">
+
+        <!-- LEFT: input -->
+        <div class="demo-panel" style="background:var(--card);">
+          <div class="demo-panel-header">
+            <div class="demo-panel-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            Estratégia — Linguagem natural
+          </div>
+
+          <div class="demo-input-area">
+            Comprar quando a <strong style="color:var(--accent2);">EMA9</strong> cruzar acima da
+            <strong style="color:var(--accent2);">EMA21</strong> com
+            <strong style="color:var(--green2);">RSI(14)</strong> abaixo de 40 no ativo
+            <strong style="color:var(--yellow);">WIN1!</strong>.
+            Vender quando EMA9 cruzar abaixo da EMA21 com RSI acima de 60.
+            Stop loss de <strong style="color:var(--red);">250 pontos</strong>.
+            Alvo de <strong style="color:var(--green);">500 pontos</strong>.
+            Operar apenas entre <strong style="color:var(--muted);">9h e 17h30</strong>.
+            Máximo 2 operações por dia.
+          </div>
+
+          <div class="demo-params">
+            <div class="demo-param">
+              <label>Ativo</label>
+              <span>WIN1! (Mini Índice)</span>
+            </div>
+            <div class="demo-param">
+              <label>Timeframe</label>
+              <span>5 minutos</span>
+            </div>
+            <div class="demo-param">
+              <label>Stop Loss</label>
+              <span style="color:var(--red)">250 pts</span>
+            </div>
+            <div class="demo-param">
+              <label>Alvo</label>
+              <span style="color:var(--green)">500 pts</span>
+            </div>
+          </div>
+
+          <button class="demo-generate-btn">
+            <span>&#9889;</span>
+            <span>Gerar Código NTSL</span>
+          </button>
+        </div>
+
+        <!-- RIGHT: generated code -->
+        <div class="demo-code-panel">
+          <div class="demo-code-header">
+            <span class="file-name">ema_rsi_crossover.ntsl</span>
+            <span class="copy-btn">Copiar</span>
+          </div>
+          <pre class="code-block"><span class="t-cmt">// ============================================</span>
+<span class="t-cmt">// EMA Cross + Filtro IFR &mdash; WIN1! 1min</span>
+<span class="t-cmt">// Gerado por NTSL Studio</span>
+<span class="t-cmt">// ============================================</span>
+
+<span class="t-kw">Input</span>
+  <span class="t-var">iEMA1</span>(<span class="t-num">9</span>);         <span class="t-cmt">{ Periodo EMA rapida   }</span>
+  <span class="t-var">iEMA2</span>(<span class="t-num">21</span>);        <span class="t-cmt">{ Periodo EMA lenta    }</span>
+  <span class="t-var">iIFR</span>(<span class="t-num">14</span>);         <span class="t-cmt">{ Periodo IFR          }</span>
+  <span class="t-var">iStop</span>(<span class="t-num">250</span>);       <span class="t-cmt">{ Stop em pontos       }</span>
+  <span class="t-var">iAlvo</span>(<span class="t-num">500</span>);       <span class="t-cmt">{ Alvo em pontos       }</span>
+  <span class="t-var">iOffset</span>(<span class="t-num">50</span>);      <span class="t-cmt">{ Offset do stop-limit }</span>
+  <span class="t-var">Qtd</span>(<span class="t-num">1</span>);           <span class="t-cmt">{ Contratos            }</span>
+  <span class="t-var">MaxOps</span>(<span class="t-num">3</span>);        <span class="t-cmt">{ Max ops por dia      }</span>
+  <span class="t-var">HoraLimite</span>(<span class="t-num">1730</span>);
+  <span class="t-var">HoraFecha</span>(<span class="t-num">1755</span>);
+
+<span class="t-kw">Var</span>
+  <span class="t-var">fEMA9</span>, <span class="t-var">fEMA21</span>    : <span class="t-kw">Float</span>;
+  <span class="t-var">fIFR</span>             : <span class="t-kw">Float</span>;
+  <span class="t-var">CrossUp</span>, <span class="t-var">CrossDn</span> : <span class="t-kw">Boolean</span>;
+  <span class="t-var">opsHoje</span>, <span class="t-var">lastDate</span> : <span class="t-kw">Inteiro</span>;
+  <span class="t-var">hadPos</span>           : <span class="t-kw">Boolean</span>;
+
+<span class="t-kw">begin</span>
+
+  <span class="t-cmt">{ Reset diario }</span>
+  <span class="t-kw">Se</span> <span class="t-sysvar">Date</span> &lt;&gt; <span class="t-var">lastDate</span> <span class="t-kw">entao</span>
+  <span class="t-kw">Inicio</span>
+    <span class="t-var">lastDate</span> := <span class="t-sysvar">Date</span>;
+    <span class="t-var">opsHoje</span>  := <span class="t-num">0</span>;
+    <span class="t-var">hadPos</span>   := False;
+  <span class="t-kw">Fim</span>;
+
+  <span class="t-kw">Se</span> <span class="t-var">hadPos</span> <span class="t-kw">e</span> (<span class="t-sysvar">HasPosition</span> = False) <span class="t-kw">entao</span>
+    <span class="t-var">opsHoje</span> := <span class="t-var">opsHoje</span> + <span class="t-num">1</span>;
+  <span class="t-var">hadPos</span> := <span class="t-sysvar">HasPosition</span>;
+
+  <span class="t-cmt">{ Indicadores }</span>
+  <span class="t-var">fEMA9</span>  := <span class="t-fn">MediaExp</span>(<span class="t-var">iEMA1</span>, <span class="t-sysvar">Fechamento</span>);
+  <span class="t-var">fEMA21</span> := <span class="t-fn">MediaExp</span>(<span class="t-var">iEMA2</span>, <span class="t-sysvar">Fechamento</span>);
+  <span class="t-var">fIFR</span>   := <span class="t-fn">IFR</span>(<span class="t-var">iIFR</span>);
+
+  <span class="t-cmt">{ Cruzamento das medias }</span>
+  <span class="t-var">CrossUp</span> := (<span class="t-var">fEMA9</span>[<span class="t-num">1</span>] &lt;= <span class="t-var">fEMA21</span>[<span class="t-num">1</span>]) <span class="t-kw">e</span> (<span class="t-var">fEMA9</span> &gt; <span class="t-var">fEMA21</span>);
+  <span class="t-var">CrossDn</span> := (<span class="t-var">fEMA9</span>[<span class="t-num">1</span>] &gt;= <span class="t-var">fEMA21</span>[<span class="t-num">1</span>]) <span class="t-kw">e</span> (<span class="t-var">fEMA9</span> &lt; <span class="t-var">fEMA21</span>);
+
+  <span class="t-cmt">{ Fechamento forcado }</span>
+  <span class="t-kw">Se</span> <span class="t-sysvar">Time</span> &gt;= <span class="t-var">HoraFecha</span> <span class="t-kw">entao</span>
+  <span class="t-kw">Inicio</span>
+    <span class="t-kw">Se</span> <span class="t-sysvar">IsBought</span> <span class="t-kw">entao</span> <span class="t-fn">SellShortAtMarket</span>(<span class="t-var">Qtd</span>);
+    <span class="t-kw">Se</span> <span class="t-sysvar">IsSold</span>   <span class="t-kw">entao</span> <span class="t-fn">BuyToCoverAtMarket</span>(<span class="t-var">Qtd</span>);
+  <span class="t-kw">Fim</span>
+
+  <span class="t-cmt">{ Gerencia comprado }</span>
+  <span class="t-kw">Senao</span> <span class="t-kw">Se</span> <span class="t-sysvar">IsBought</span> <span class="t-kw">entao</span>
+  <span class="t-kw">Inicio</span>
+    <span class="t-fn">SellToCoverStop</span> (<span class="t-sysvar">BuyPrice</span> - <span class="t-var">iStop</span>, <span class="t-sysvar">BuyPrice</span> - <span class="t-var">iStop</span> - <span class="t-var">iOffset</span>, <span class="t-var">Qtd</span>);
+    <span class="t-fn">SellToCoverLimit</span>(<span class="t-sysvar">BuyPrice</span> + <span class="t-var">iAlvo</span>, <span class="t-var">Qtd</span>);
+    <span class="t-kw">Se</span> <span class="t-var">CrossDn</span> <span class="t-kw">entao</span> <span class="t-fn">SellShortAtMarket</span>(<span class="t-var">Qtd</span>);
+  <span class="t-kw">Fim</span>
+
+  <span class="t-cmt">{ Gerencia vendido }</span>
+  <span class="t-kw">Senao</span> <span class="t-kw">Se</span> <span class="t-sysvar">IsSold</span> <span class="t-kw">entao</span>
+  <span class="t-kw">Inicio</span>
+    <span class="t-fn">BuyToCoverStop</span> (<span class="t-sysvar">SellPrice</span> + <span class="t-var">iStop</span>, <span class="t-sysvar">SellPrice</span> + <span class="t-var">iStop</span> + <span class="t-var">iOffset</span>, <span class="t-var">Qtd</span>);
+    <span class="t-fn">BuyToCoverLimit</span>(<span class="t-sysvar">SellPrice</span> - <span class="t-var">iAlvo</span>, <span class="t-var">Qtd</span>);
+    <span class="t-kw">Se</span> <span class="t-var">CrossUp</span> <span class="t-kw">entao</span> <span class="t-fn">BuyToCoverAtMarket</span>(<span class="t-var">Qtd</span>);
+  <span class="t-kw">Fim</span>
+
+  <span class="t-cmt">{ Entrada }</span>
+  <span class="t-kw">Senao</span> <span class="t-kw">Se</span> (<span class="t-var">opsHoje</span> &lt; <span class="t-var">MaxOps</span>) <span class="t-kw">e</span> (<span class="t-sysvar">Time</span> &lt;= <span class="t-var">HoraLimite</span>) <span class="t-kw">entao</span>
+  <span class="t-kw">Inicio</span>
+    <span class="t-kw">Se</span> <span class="t-var">CrossUp</span> <span class="t-kw">e</span> (<span class="t-var">fIFR</span> &lt; <span class="t-num">40</span>) <span class="t-kw">entao</span> <span class="t-fn">BuyAtMarket</span>(<span class="t-var">Qtd</span>);
+    <span class="t-kw">Se</span> <span class="t-var">CrossDn</span> <span class="t-kw">e</span> (<span class="t-var">fIFR</span> &gt; <span class="t-num">60</span>) <span class="t-kw">entao</span> <span class="t-fn">SellShortAtMarket</span>(<span class="t-var">Qtd</span>);
+  <span class="t-kw">Fim</span>;
+
+<span class="t-kw">fim</span>;</pre>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       TEMPLATES PRONTOS
+  ============================================================ -->
+  <section class="section" id="templates">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="tag" style="margin-bottom:16px;">Templates prontos</div>
+        <h2 class="section-title">Comece com estratégias testadas</h2>
+        <p class="section-sub">
+          Dezenas de robôs e indicadores prontos para usar como ponto de partida.
+          Personalize pelo chat ou importe direto no Profit Chart.
+        </p>
+      </div>
+
+      <div class="templates-grid">
+
+        <!-- Card 1 -->
+        <div class="template-card">
+          <div class="template-icon" style="background:rgba(99,102,241,.15);">&#128200;</div>
+          <div class="template-name">Trendilo WIN</div>
+          <p class="template-desc">
+            Momentum strategy com bandas de tendência. Entrada na ruptura com volume confirmando direcionalidade. Alta win-rate em tendência forte.
+          </p>
+          <div class="template-footer">
+            <div style="display:flex;gap:6px;">
+              <span class="badge badge-win">WIN</span>
+              <span class="badge badge-wdo">WDO</span>
+            </div>
+            <button class="template-btn">Usar template</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="template-card">
+          <div class="template-icon" style="background:rgba(16,185,129,.12);">&#9646;</div>
+          <div class="template-name">Virada de Box Renko</div>
+          <p class="template-desc">
+            Opera a reversão após formação de box Renko de alta no sentido contrário ao movimento. Ideal para scalping intraday no mini índice.
+          </p>
+          <div class="template-footer">
+            <div style="display:flex;gap:6px;">
+              <span class="badge badge-win">WIN</span>
+            </div>
+            <button class="template-btn">Usar template</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="template-card">
+          <div class="template-icon" style="background:rgba(245,158,11,.12);">&#9735;</div>
+          <div class="template-name">Triple EMA + RSI</div>
+          <p class="template-desc">
+            Cruzamento de três médias móveis exponenciais com filtro de sobrecompra/sobrevenda via RSI. Estratégia clássica e bem documentada.
+          </p>
+          <div class="template-footer">
+            <div style="display:flex;gap:6px;">
+              <span class="badge badge-multi">Multi-ativo</span>
+            </div>
+            <button class="template-btn">Usar template</button>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="template-card">
+          <div class="template-icon" style="background:rgba(99,102,241,.15);">&#128202;</div>
+          <div class="template-name">Médias Móveis Simples</div>
+          <p class="template-desc">
+            Setup básico de MMS9 × MMS21. Perfeito para quem está aprendendo a programar robôs ou quer um ponto de partida limpo e customizável.
+          </p>
+          <div class="template-footer">
+            <div style="display:flex;gap:6px;">
+              <span class="badge badge-multi">Multi-ativo</span>
+            </div>
+            <button class="template-btn">Usar template</button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="template-card">
+          <div class="template-icon" style="background:rgba(239,68,68,.12);">&#128307;</div>
+          <div class="template-name">IFR2 Oversold</div>
+          <p class="template-desc">
+            Compra em exaustão de queda quando o IFR(2) atinge zona de sobrevenda extrema (abaixo de 10). Mean reversion com stop técnico.
+          </p>
+          <div class="template-footer">
+            <div style="display:flex;gap:6px;">
+              <span class="badge badge-bvsp">BVSP</span>
+              <span class="badge badge-win">WIN</span>
+            </div>
+            <button class="template-btn">Usar template</button>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="template-card">
+          <div class="template-icon" style="background:rgba(16,185,129,.12);">&#127919;</div>
+          <div class="template-name">Bandas de Bollinger</div>
+          <p class="template-desc">
+            Opera o retorno à média quando o preço toca as bandas superior/inferior com squeeze de volatilidade. Coloração incluída.
+          </p>
+          <div class="template-footer">
+            <div style="display:flex;gap:6px;">
+              <span class="badge badge-multi">Multi-ativo</span>
+            </div>
+            <button class="template-btn">Usar template</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="text-align:center; margin-top:40px;">
+        <a href="#" class="btn btn-outline">Ver todos os 60+ templates &rarr;</a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       TABELA COMPARATIVA
+  ============================================================ -->
+  <section class="section compare-section" id="compare">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="tag" style="margin-bottom:16px;">Comparativo</div>
+        <h2 class="section-title">Por que NTSL Studio?</h2>
+        <p class="section-sub">
+          Compare com outras ferramentas do mercado e veja o que faz a diferença no dia a dia do trader.
+        </p>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th style="text-align:left; width:26%;">Recurso</th>
+              <th class="col-highlight">&#9889; NTSL Studio</th>
+              <th>NTSL Factory</th>
+              <th>Profit IA Code</th>
+              <th>NeoTraderBot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Geração por IA (linguagem natural)</td>
+              <td class="col-highlight"><span class="check icon-check">&#10003;</span></td>
+              <td><span class="check icon-check">&#10003;</span></td>
+              <td><span class="check icon-check">&#10003;</span></td>
+              <td><span class="cross icon-check">&#10007;</span></td>
+            </tr>
+            <tr>
+              <td>Templates prontos de robôs</td>
+              <td class="col-highlight"><span class="check icon-check">&#10003;</span> 60+</td>
+              <td><span class="cross icon-check">&#10007;</span></td>
+              <td><span class="partial icon-check">&#9675;</span> 8</td>
+              <td><span class="check icon-check">&#10003;</span> 20+</td>
+            </tr>
+            <tr>
+              <td>Syntax highlight NTSL</td>
+              <td class="col-highlight"><span class="check icon-check">&#10003;</span></td>
+              <td><span class="cross icon-check">&#10007;</span></td>
+              <td><span class="partial icon-check">&#9675;</span></td>
+              <td><span class="check icon-check">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>Histórico de projetos</td>
+              <td class="col-highlight"><span class="check icon-check">&#10003;</span></td>
+              <td><span class="cross icon-check">&#10007;</span></td>
+              <td><span class="partial icon-check">&#9675;</span></td>
+              <td><span class="check icon-check">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>Exportar arquivo .PSF</td>
+              <td class="col-highlight"><span class="check icon-check">&#10003;</span> Pro+</td>
+              <td><span class="cross icon-check">&#10007;</span></td>
+              <td><span class="check icon-check">&#10003;</span></td>
+              <td><span class="partial icon-check">&#9675;</span></td>
+            </tr>
+            <tr>
+              <td>Suporte a indicadores + colorações</td>
+              <td class="col-highlight"><span class="check icon-check">&#10003;</span></td>
+              <td><span class="cross icon-check">&#10007;</span></td>
+              <td><span class="partial icon-check">&#9675;</span></td>
+              <td><span class="check icon-check">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>Comunidade de traders</td>
+              <td class="col-highlight"><span class="check icon-check">&#10003;</span></td>
+              <td><span class="cross icon-check">&#10007;</span></td>
+              <td><span class="cross icon-check">&#10007;</span></td>
+              <td><span class="check icon-check">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>API access</td>
+              <td class="col-highlight"><span class="check icon-check">&#10003;</span> Studio</td>
+              <td><span class="cross icon-check">&#10007;</span></td>
+              <td><span class="cross icon-check">&#10007;</span></td>
+              <td><span class="partial icon-check">&#9675;</span></td>
+            </tr>
+            <tr>
+              <td>Preço inicial</td>
+              <td class="col-highlight price-cell" style="color:var(--green2)">R$0/mês</td>
+              <td class="price-cell">USD 20/mês</td>
+              <td class="price-cell">Incluído no Profit</td>
+              <td class="price-cell">R$79/mês</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top:16px; font-size:.78rem; color:var(--faint); text-align:center;">
+        &#9675; = disponível parcialmente &nbsp;|&nbsp; Dados coletados em maio 2025. Sujeito a alterações.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PLANOS
+  ============================================================ -->
+  <section class="section" id="planos">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="tag" style="margin-bottom:16px;">Planos e preços</div>
+        <h2 class="section-title">Transparência total. Sem surpresas.</h2>
+        <p class="section-sub">
+          Começa grátis, cresce quando precisar. Cancele quando quiser — sem fidelidade.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <!-- FREE -->
+        <div class="pricing-card">
+          <div>
+            <div class="pricing-plan">Gratuito</div>
+            <div class="pricing-name">Free</div>
+          </div>
+          <div class="pricing-price">
+            <span class="free-label">R$0</span>
+            <span class="period">/mês, para sempre</span>
+          </div>
+          <p class="pricing-desc">
+            Perfeito para explorar a ferramenta e criar seus primeiros robôs sem gastar nada.
+          </p>
+          <ul class="pricing-features">
+            <li><span class="icon check">&#10003;</span> 10 gerações por mês</li>
+            <li><span class="icon check">&#10003;</span> 5 templates disponíveis</li>
+            <li><span class="icon check">&#10003;</span> Syntax highlight</li>
+            <li><span class="icon check">&#10003;</span> Copiar código</li>
+            <li class="disabled"><span class="icon cross">&#10007;</span> Exportar .PSF</li>
+            <li class="disabled"><span class="icon cross">&#10007;</span> Histórico de projetos</li>
+            <li class="disabled"><span class="icon cross">&#10007;</span> Suporte prioritário</li>
+            <li class="disabled"><span class="icon cross">&#10007;</span> API access</li>
+          </ul>
+          <a href="#" class="btn btn-outline" style="text-align:center; justify-content:center;">Começar Grátis</a>
+        </div>
+
+        <!-- PRO (popular) -->
+        <div class="pricing-card popular">
+          <div class="popular-badge">&#9889; Mais popular</div>
+          <div>
+            <div class="pricing-plan" style="color:var(--accent2);">Mais popular</div>
+            <div class="pricing-name">Pro</div>
+          </div>
+          <div class="pricing-price">
+            <span class="amount">R$49</span>
+            <span class="period">/mês</span>
+          </div>
+          <p class="pricing-desc">
+            Para traders sérios que querem automatizar sem limites e ter histórico de tudo que criaram.
+          </p>
+          <ul class="pricing-features">
+            <li><span class="icon check">&#10003;</span> <strong>Gerações ilimitadas</strong></li>
+            <li><span class="icon check">&#10003;</span> <strong>Todos os 60+ templates</strong></li>
+            <li><span class="icon check">&#10003;</span> Syntax highlight avançado</li>
+            <li><span class="icon check">&#10003;</span> <strong>Exportar .PSF</strong></li>
+            <li><span class="icon check">&#10003;</span> <strong>Histórico de projetos</strong></li>
+            <li><span class="icon check">&#10003;</span> <strong>Suporte por chat</strong></li>
+            <li><span class="icon check">&#10003;</span> Indicadores + colorações</li>
+            <li class="disabled"><span class="icon cross">&#10007;</span> API access</li>
+          </ul>
+          <a href="#" class="btn btn-primary" style="text-align:center; justify-content:center;">Assinar Pro — R$49/mês</a>
+        </div>
+
+        <!-- STUDIO -->
+        <div class="pricing-card">
+          <div>
+            <div class="pricing-plan">Avançado</div>
+            <div class="pricing-name">Studio</div>
+          </div>
+          <div class="pricing-price">
+            <span class="amount">R$199</span>
+            <span class="period">/mês</span>
+          </div>
+          <p class="pricing-desc">
+            Para desenvolvedores, prop desks e quem quer integrar a IA em seus próprios sistemas.
+          </p>
+          <ul class="pricing-features">
+            <li><span class="icon check">&#10003;</span> Tudo do Pro</li>
+            <li><span class="icon check">&#10003;</span> <strong>API access completa</strong></li>
+            <li><span class="icon check">&#10003;</span> <strong>White-label</strong></li>
+            <li><span class="icon check">&#10003;</span> <strong>Onboarding dedicado</strong></li>
+            <li><span class="icon check">&#10003;</span> SLA de suporte 24h</li>
+            <li><span class="icon check">&#10003;</span> Webhook de callbacks</li>
+            <li><span class="icon check">&#10003;</span> Deploy em ambiente próprio</li>
+            <li><span class="icon check">&#10003;</span> Custom model fine-tuning</li>
+          </ul>
+          <a href="#" class="btn btn-outline" style="text-align:center; justify-content:center;">Falar com equipe</a>
+        </div>
+
+      </div>
+
+      <p style="text-align:center; margin-top:28px; font-size:.85rem; color:var(--faint);">
+        Todos os planos incluem acesso à comunidade Discord. Pagamento via cartão ou Pix. Cancele a qualquer momento.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       DEPOIMENTOS
+  ============================================================ -->
+  <section class="section" style="background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);" id="depoimentos">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="tag" style="margin-bottom:16px;">Depoimentos</div>
+        <h2 class="section-title">Traders que já automatizaram</h2>
+        <p class="section-sub">O que quem usa diz sobre o NTSL Studio.</p>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <!-- Depo 1 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">
+            Passei meses tentando aprender NTSL por conta própria. Com o NTSL Studio, descrevi minha estratégia de cruzamento de médias e em menos de 10 segundos tinha o código pronto. Rodei no backtest e o resultado foi exatamente o que eu queria.
+          </p>
+          <div class="testimonial-author">
+            <div class="avatar" style="background:linear-gradient(135deg,#6366f1,#818cf8);">RF</div>
+            <div>
+              <div class="author-name">Ricardo F.</div>
+              <div class="author-role">Day trader — WIN1! e WDO1!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Depo 2 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">
+            Sou analista fundamentalista e queria um screener automático para filtrar ações por critérios técnicos. O NTSL Studio gerou o indicador perfeito — com coloração de fundo por sinal. Impressionante a precisão do código.
+          </p>
+          <div class="testimonial-author">
+            <div class="avatar" style="background:linear-gradient(135deg,#10b981,#34d399);">CM</div>
+            <div>
+              <div class="author-name">Camila M.</div>
+              <div class="author-role">Analista de ações — B3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Depo 3 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">
+            Usava o NTSL Factory antes e sentia falta de templates e do syntax highlight. O NTSL Studio resolveu isso e ainda gerou meu robô de Renko com reversão de tendência num nível de qualidade que eu não conseguiria sozinho.
+          </p>
+          <div class="testimonial-author">
+            <div class="avatar" style="background:linear-gradient(135deg,#f59e0b,#fbbf24);">TS</div>
+            <div>
+              <div class="author-name">Thiago S.</div>
+              <div class="author-role">Prop trader — Futuros</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FAQ
+  ============================================================ -->
+  <section class="section faq-section" id="faq">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="tag" style="margin-bottom:16px;">Dúvidas frequentes</div>
+        <h2 class="section-title">FAQ</h2>
+        <p class="section-sub">As perguntas que mais chegam antes da primeira geração.</p>
+      </div>
+
+      <div class="faq-list" id="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q" data-faq="0">
+            Preciso saber programar para usar o NTSL Studio?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Não. Você só precisa saber descrever sua estratégia em português. A IA entende condições como "quando o RSI estiver abaixo de 30" ou "se o preço fechar acima da máxima do candle anterior" e converte isso em código NTSL válido e funcional. Conhecimento de NTSL é opcional — mas se você souber, consegue ajustar o código gerado manualmente.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" data-faq="1">
+            O código gerado funciona no Profit Chart gratuito (Profit Free)?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Sim! O NTSL Studio gera código compatível com todas as versões do Profit Chart que suportam o Editor de Estratégias: Profit Free, Profit D, Profit Pro, Black Arrow e Vector. O que muda entre as versões é o que a plataforma deixa você executar — mas o código em si é padronizado.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" data-faq="2">
+            A IA entende termos do mercado brasileiro (WIN, WDO, IBOV)?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Sim. O modelo foi treinado e ajustado especificamente para o mercado brasileiro de futuros e ações. Ele entende WIN1!, WDO1!, BOVA11, Bovespa, mini dólar, contratos vencimento, além de nomenclaturas do Profit Chart como IFR, MACD, Bandas, Estocástico, entre outros indicadores nativos da plataforma.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" data-faq="3">
+            Posso gerar indicadores e colorações, não só robôs?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Com certeza. O NTSL Studio suporta os quatro tipos principais de scripts NTSL: <strong>Estratégias</strong> (robôs de entrada e saída), <strong>Indicadores</strong> (linhas e histogramas no gráfico), <strong>Colorações</strong> (pintar barras por condição) e <strong>Screeners</strong> (filtros de ativos). Basta especificar o tipo na sua descrição, ou deixar a IA inferir.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" data-faq="4">
+            O que é o arquivo .PSF e por que preciso dele?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              PSF (Profit Script File) é o formato nativo de importação de estratégias do Profit Chart. Em vez de copiar e colar o código manualmente no editor, você baixa o arquivo .PSF e importa via "Arquivo > Importar Estratégia" no Profit Chart — mais rápido e sem risco de erro de formatação. A exportação PSF está disponível nos planos Pro e Studio.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" data-faq="5">
+            O código gerado é garantido que funciona sem bugs?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              O NTSL Studio gera código de alta qualidade, revisado por validação automática de sintaxe antes de entregar. Estratégias simples e médias têm taxa de sucesso acima de 95% na primeira geração. Para estratégias muito complexas ou com lógica incomum, pode ser necessário um ajuste manual pequeno. Em todos os casos, recomendamos sempre testar no backtest antes de colocar ao vivo — como com qualquer estratégia, independente da origem.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CTA FINAL
+  ============================================================ -->
+  <section class="section cta-section" id="cta">
+    <div class="container">
+      <div class="tag" style="margin-bottom:24px;">Comece hoje</div>
+      <h2 class="section-title">
+        Seu primeiro robô em<br>
+        <span style="background:linear-gradient(135deg,var(--accent2),var(--green2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+          menos de 2 minutos
+        </span>
+      </h2>
+      <p class="section-sub">
+        Sem cartão de crédito. Sem instalar nada. 10 gerações gratuitas todo mês — para sempre.
+        Só descrever e gerar.
+      </p>
+      <div style="display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:12px;">
+        <a href="#" class="btn btn-primary" style="font-size:1.05rem; padding:16px 36px;">
+          &#9889; Criar minha conta grátis
+        </a>
+        <a href="#templates" class="btn btn-outline">Ver templates primeiro</a>
+      </div>
+      <div class="cta-trust">
+        <span>&#10003; Sem cartão de crédito</span>
+        <span>&#10003; Cancele quando quiser</span>
+        <span>&#10003; Dados seguros</span>
+        <span>&#10003; Suporte em português</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" style="display:inline-flex;">
+            <div class="nav-logo-icon">N</div>
+            NTSL<span style="color:var(--accent2);">&nbsp;Studio</span>
+          </a>
+          <p>
+            A forma mais rápida de transformar estratégias em código NTSL para o Profit Chart.
+            Do português ao robô em segundos.
+          </p>
+          <div style="margin-top:16px; display:flex; gap:10px;">
+            <a href="#" style="width:34px;height:34px;background:var(--card);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--muted);" title="Twitter">&#120143;</a>
+            <a href="#" style="width:34px;height:34px;background:var(--card);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--muted);" title="Discord">D</a>
+            <a href="#" style="width:34px;height:34px;background:var(--card);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--muted);" title="YouTube">&#9654;</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Produto</h4>
+          <ul>
+            <li><a href="#recursos">Como funciona</a></li>
+            <li><a href="#templates">Templates</a></li>
+            <li><a href="#planos">Planos</a></li>
+            <li><a href="#compare">Comparativo</a></li>
+            <li><a href="#">Novidades</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#">Documentação NTSL</a></li>
+            <li><a href="#">Tutoriais em vídeo</a></li>
+            <li><a href="#">Discord da comunidade</a></li>
+            <li><a href="#">Contato</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Termos de uso</a></li>
+            <li><a href="#">Privacidade</a></li>
+            <li><a href="#">Cookies</a></li>
+            <li><a href="#">API Terms</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          &copy; 2025 NTSL Studio. Todos os direitos reservados.
+        </div>
+        <div class="footer-disclaimer">
+          <strong>Aviso de risco:</strong> Trading envolve risco de perda de capital. O NTSL Studio é uma ferramenta de geração de código e não oferece sinais de compra e venda, consultoria financeira ou recomendação de investimentos. Profit Chart e Nelogica são marcas registradas de seus respectivos proprietários.
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT — FAQ accordion + Mobile nav
+  ============================================================ -->
+  <script>
+    // --- FAQ Accordion ---
+    (function() {
+      var items = document.querySelectorAll('.faq-item');
+      items.forEach(function(item) {
+        var btn = item.querySelector('.faq-q');
+        btn.addEventListener('click', function() {
+          var isOpen = item.classList.contains('open');
+          // Close all
+          items.forEach(function(i) { i.classList.remove('open'); });
+          // Toggle clicked
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+    })();
+
+    // --- Mobile nav toggle ---
+    (function() {
+      var toggle = document.getElementById('nav-toggle');
+      var navbar = document.getElementById('navbar');
+      toggle.addEventListener('click', function() {
+        navbar.classList.toggle('nav-open');
+      });
+      // Close on link click
+      document.querySelectorAll('#nav-links a, #nav-actions a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          navbar.classList.remove('nav-open');
+        });
+      });
+    })();
+
+    // --- Mock "Gerar Código" button feedback ---
+    (function() {
+      var btn = document.querySelector('.hero-demo-btn');
+      var genBtn = document.querySelector('.demo-generate-btn');
+      function handleGenerate(el) {
+        var original = el.innerHTML;
+        el.innerHTML = '<span>&#9654;</span><span>Gerando...</span>';
+        el.disabled = true;
+        setTimeout(function() {
+          el.innerHTML = '<span>&#10003;</span><span>Código gerado!</span>';
+          el.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+          setTimeout(function() {
+            el.innerHTML = original;
+            el.style.background = '';
+            el.disabled = false;
+          }, 2000);
+        }, 1200);
+      }
+      if (btn) btn.addEventListener('click', function() { handleGenerate(this); });
+      if (genBtn) genBtn.addEventListener('click', function() { handleGenerate(this); });
+    })();
+
+    // --- Copy button mock ---
+    (function() {
+      var copyBtn = document.querySelector('.copy-btn');
+      if (!copyBtn) return;
+      copyBtn.addEventListener('click', function() {
+        var original = copyBtn.textContent;
+        copyBtn.textContent = 'Copiado!';
+        copyBtn.style.color = '#7ee787';
+        setTimeout(function() {
+          copyBtn.textContent = original;
+          copyBtn.style.color = '';
+        }, 2000);
+      });
+    })();
+  </script>
+
+</body>
+</html>
